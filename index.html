@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 25px;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateX(40px) scale(.95);
+
+            transition:
+                opacity .6s ease,
+                transform .6s ease,
+                visibility .6s;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) scale(1);
+        }
+
+        .card {
+            width: min(90%, 500px);
+            max-height: 90vh;
+            overflow-y: auto;
+
+            padding: 40px 25px;
+
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, .15);
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, .3);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, .2);
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-bottom: 20px;
+
+            animation: floating 2s infinite ease-in-out;
+        }
+
+        h1 {
+            font-size: clamp(30px, 8vw, 55px);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(25px, 6vw, 40px);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, .95);
+        }
+
+        button {
+            border: none;
+            padding: 14px 25px;
+
+            border-radius: 50px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin: 7px;
+
+            transition: .3s;
+
+            background: white;
+            color: #ff4f81;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
+        }
+
+        button:hover {
+            transform: translateY(-4px) scale(1.05);
+        }
+
+        .yes {
+            background: #ff2f68;
+            color: white;
+        }
+
+        .no {
+            background: rgba(255, 255, 255, .25);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, .4);
+        }
+
+        .whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        /* Floating hearts */
+
+        .heart {
+            position: fixed;
+
+            bottom: -30px;
+
+            font-size: 20px;
+
+            animation: rise linear forwards;
+
+            pointer-events: none;
+
+            z-index: 0;
+        }
+
+        @keyframes rise {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes floating {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Love animation */
+
+        .love {
+            font-size: 80px;
+
+            animation:
+                heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.25);
+            }
+        }
+
+        .small {
+            font-size: 14px;
+            opacity: .8;
+            margin-top: 15px;
+        }
+
+        /* Success animation */
+
+        .success-card {
+            animation: successPop .8s ease;
+        }
+
+        @keyframes successPop {
+            0% {
+                transform: scale(.5);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 480px) {
+
+            .card {
+                padding: 30px 20px;
+                width: 92%;
+            }
+
+            .emoji {
+                font-size: 60px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            button {
+                width: 90%;
+                margin: 6px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SLIDE 1 -->
+
+    <section class="slide active" id="slide1">
+
+        <div class="card">
+
+            <div class="emoji">🌸</div>
+
+            <h1>Hai kamu...</h1>
+
+            <p>
+                Sebenarnya Toh ada yang mau aku bilang ke kamu.
+                <br><br>
+            </p>
+
+            <button onclick="nextSlide()">
+                Apa itu?
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 2 -->
+
+    <section class="slide" id="slide2">
+
+        <div class="card">
+
+            <div class="emoji">💭</div>
+
+            <h2>Aku sadar sesuatu...</h2>
+
+            <p>
+                Gini tohh semakin lamaki ngobrol sama juli, kayak lebih nyaman gituu
+                <br><br>
+
+                ndaa tau dari kapan...
+                Juli jadi seseorang yang spesial buat Zall.
+            </p>
+
+            <button onclick="nextSlide()">
+                Lanjut
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 3 -->
+
+    <section class="slide" id="slide3">
+
+        <div class="card">
+
+            <div class="emoji">🥺</div>
+
+            <h2>Boleh jujur gaa?...</h2>
+
+            <p>
+                Mau a nanya sesuatu
+            </p>
+
+            <button onclick="nextSlide()">
+                Lanjut...
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 4 -->
+
+    <section class="slide" id="slide4">
+
+        <div class="card">
+
+            <div class="emoji">❤️</div>
+
+            <h2>Juli suka aku juga?</h2>
+
+            <p>
+                Jawab jujur ya...
+                Nda marah jaa 😌
+            </p>
+
+            <button class="yes" onclick="nextSlide()">
+                Iya ❤️
+            </button>
+
+            <button class="no" onclick="notSure()">
+                Belum yakin 😳
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 5 -->
+
+    <section class="slide" id="slide5">
+
+        <div class="card">
+
+            <div class="emoji">🥰</div>
+
+            <h2>Kalau begitu...</h2>
+
+            <p>
+                Aku punya satu pertanyaan terakhir.
+                <br><br>
+
+                Dan kali ini aku benar-benar serius.
+            </p>
+
+            <button onclick="nextSlide()">
+                Apa pertanyaannya? 💕
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 6 -->
+
+    <section class="slide" id="slide6">
+
+        <div class="card">
+
+            <div class="emoji">💖</div>
+
+            <h1>Kamu mau nggak...</h1>
+
+            <h2>jadi pacarku?</h2>
+
+            <p>
+                Aku nggak janji semuanya akan sempurna,
+                tapi aku akan berusaha membuatmu bahagia.
+            </p>
+
+            <button class="yes" onclick="accepted()">
+                MAU ❤️
+            </button>
+
+            <button class="no" onclick="notReady()">
+                Belum 😳
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 7 -->
+
+    <section class="slide" id="slide7">
+
+        <div class="card success-card">
+
+            <div class="love">
+                ❤️
+            </div>
+
+            <h1>I LOVE YOU</h1>
+
+            <h2>🥹❤️</h2>
+
+            <p>
+                Terima kasih sudah memilih aku.
+                <br><br>
+
+                Mulai hari ini,
+                boleh aku menjadi seseorang
+                yang selalu ada buat kamu?
+            </p>
+
+            <button class="whatsapp" onclick="openWhatsApp('mau')">
+                💬 Chat aku di WhatsApp
+            </button>
+
+            <div class="small">
+                ❤️ Made specially for you
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 8 - BELUM YAKIN -->
+
+    <section class="slide" id="slide8">
+
+        <div class="card">
+
+            <div class="emoji">🥺</div>
+
+            <h2>Nggak apa-apa ❤️</h2>
+
+            <p>
+                Kalau kamu masih belum yakin,
+                aku nggak akan memaksamu.
+                <br><br>
+
+                Mungkin kita bisa ngobrol lebih banyak
+                dan mengenal satu sama lain dulu 😊
+            </p>
+
+            <button class="whatsapp" onclick="openWhatsApp('belum yakin')">
+                💬 Yuk ngobrol di WhatsApp
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SLIDE 9 - MENOLAK -->
+
+    <section class="slide" id="slide9">
+
+        <div class="card">
+
+            <div class="emoji">🥹</div>
+
+            <h2>Aku mengerti ❤️</h2>
+
+            <p>
+                Terima kasih sudah jujur sama aku.
+                <br><br>
+
+                Aku tetap menghargai kamu
+                dan keputusanmu.
+                <br><br>
+
+                Kalau kamu berkenan,
+                kita tetap bisa ngobrol 😊
+            </p>
+
+            <button class="whatsapp" onclick="openWhatsApp('menolak')">
+                💬 Chat aku di WhatsApp
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+    let currentSlide = 1;
+
+
+    /*
+    ================================
+    MENAMPILKAN SLIDE
+    ================================
+    */
+
+    function showSlide(number) {
+
+        document.querySelectorAll(".slide")
+            .forEach(slide => {
+                slide.classList.remove("active");
+            });
+
+        const targetSlide =
+            document.getElementById("slide" + number);
+
+        if (targetSlide) {
+            targetSlide.classList.add("active");
+        }
+
+    }
+
+
+    /*
+    ================================
+    NEXT SLIDE
+    ================================
+    */
+
+    function nextSlide() {
+
+        if (currentSlide < 7) {
+
+            currentSlide++;
+
+            showSlide(currentSlide);
+
+        }
+
+    }
+
+
+    /*
+    ================================
+    BELUM YAKIN
+    ================================
+    */
+
+    function notSure() {
+
+        currentSlide = 8;
+
+        showSlide(8);
+
+    }
+
+
+    /*
+    ================================
+    BELUM MAU / MENOLAK
+    ================================
+    */
+
+    function notReady() {
+
+        currentSlide = 9;
+
+        showSlide(9);
+
+    }
+
+
+    /*
+    ================================
+    JIKA DIA MENERIMA
+    ================================
+    */
+
+    function accepted() {
+
+        currentSlide = 7;
+
+        showSlide(7);
+
+        createHearts();
+
+    }
+
+
+    /*
+    ================================
+    ANIMASI HATI
+    ================================
+    */
+
+    function createHearts() {
+
+        for (let i = 0; i < 40; i++) {
+
+            setTimeout(() => {
+
+                const heart =
+                    document.createElement("div");
+
+                heart.className = "heart";
+
+                heart.innerHTML =
+                    Math.random() > .5
+                    ? "❤️"
+                    : "💗";
+
+                heart.style.left =
+                    Math.random() * 100 + "vw";
+
+                heart.style.animationDuration =
+                    (3 + Math.random() * 4) + "s";
+
+                heart.style.fontSize =
+                    (15 + Math.random() * 25) + "px";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+
+                    heart.remove();
+
+                }, 7000);
+
+            }, i * 100);
+
+        }
+
+    }
+
+
+    /*
+    ================================
+    WHATSAPP
+    ================================
+    */
+
+    function openWhatsApp(answer) {
+
+        /*
+        GANTI NOMOR DI BAWAH
+
+        Format:
+        628xxxxxxxxxx
+
+        Jangan gunakan:
+        +62
+        spasi
+        tanda -
+        */
+
+        const phoneNumber = "6282238113283";
+
+
+        let message = "";
+
+
+        /*
+        JIKA DIA MAU
+        */
+
+        if (answer === "mau") {
+
+            message =
+                "Mauuuuuuuuuu love u ><";
+
+        }
+
+
+        /*
+        JIKA DIA BELUM YAKIN
+        */
+
+        else if (answer === "belum yakin") {
+
+            message =
+                "Hai ❤️ Aku sudah jawab di website tadi. Aku masih belum yakin, tapi aku mau ngobrol dulu 😊";
+
+        }
+
+
+        /*
+        JIKA DIA MENOLAK
+        */
+
+        else if (answer === "menolak") {
+
+            message =
+                "Hai. Aku sudah jawab pertanyaan di website tadi. Terima kasih sudah membuatnya ❤️";
+
+        }
+
+
+        /*
+        MEMBUKA WHATSAPP
+        */
+
+        const url =
+            "https://wa.me/" +
+            phoneNumber +
+            "?text=" +
+            encodeURIComponent(message);
+
+
+        window.open(url, "_blank");
+
+    }
+
+
+    /*
+    ================================
+    BACKGROUND FLOATING HEARTS
+    ================================
+    */
+
+    setInterval(() => {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+            ["❤️", "💕", "💗", "💖", "🌸"]
+            [Math.floor(Math.random() * 5)];
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 10000);
+
+    }, 700);
+
+</script>
+
+</body>
+</html>
